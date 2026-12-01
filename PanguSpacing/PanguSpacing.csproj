@@ -2,7 +2,8 @@
 
 	<PropertyGroup>
 		<VersionPrefix>1.1.6</VersionPrefix>
-		<TargetFramework>netstandard2.0</TargetFramework>
+		<TargetFramework>net10.0</TargetFramework>
+		<LangVersion>latest</LangVersion>
 		<AssemblyName>pangu.cs</AssemblyName>
 		<Title>$(AssemblyName)</Title>
 		<PackageId>PanguSpacing</PackageId>
