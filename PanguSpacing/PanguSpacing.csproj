@@ -2,8 +2,9 @@
 
 	<PropertyGroup>
 		<VersionPrefix>1.1.6</VersionPrefix>
-		<TargetFramework>net10.0</TargetFramework>
+		<TargetFrameworks>netstandard2.0;net7.0;net8.0;net10.0</TargetFrameworks>
 		<LangVersion>latest</LangVersion>
+		<Nullable>enable</Nullable>
 		<AssemblyName>pangu.cs</AssemblyName>
 		<Title>$(AssemblyName)</Title>
 		<PackageId>PanguSpacing</PackageId>
@@ -30,6 +31,10 @@
 			<Pack>True</Pack>
 			<PackagePath>\</PackagePath>
 		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+	  <ProjectReference Include="..\FallbackRegexGenerator\FallbackRegexGenerator.csproj" />
 	</ItemGroup>
 
 </Project>
