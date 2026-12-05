@@ -1,8 +1,8 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
 	<PropertyGroup>
-		<VersionPrefix>1.1.6</VersionPrefix>
-		<TargetFrameworks>netstandard2.0;net7.0;net8.0;net10.0</TargetFrameworks>
+		<VersionPrefix>1.1.7</VersionPrefix>
+		<TargetFrameworks>netstandard2.0;net7.0;net8.0;net9.0;net10.0</TargetFrameworks>
 		<LangVersion>latest</LangVersion>
 		<Nullable>enable</Nullable>
 		<AssemblyName>pangu.cs</AssemblyName>
@@ -20,6 +20,7 @@
 		<!--<PackageLicenseFile>LICENSE</PackageLicenseFile>-->
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
 		<GenerateDocumentationFile>True</GenerateDocumentationFile>
+		<TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddLocalizedXmlDocsToPackage</TargetsForTfmSpecificContentInPackage>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -34,7 +35,44 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <ProjectReference Include="..\FallbackRegexGenerator\FallbackRegexGenerator.csproj" />
+		<ProjectReference Include="..\FallbackRegexGenerator\FallbackRegexGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
 	</ItemGroup>
+
+	<ItemGroup>
+		<!-- 打包 build 和 buildTransitive，确保消费端项目自动加载 -->
+		<None Include="build\$(PackageId).targets" Pack="true" PackagePath="build\$(PackageId).targets" />
+		<None Include="build\$(PackageId).targets" Pack="true" PackagePath="buildTransitive\$(PackageId).targets" />
+	</ItemGroup>
+
+	<!-- 在正常 Build 完成后，直接复用所有现成的编译参数调用 Csc 编译器提取中英文 XML -->
+	<Target Name="AddLocalizedXmlDocsToPackage" DependsOnTargets="Build">
+		<PropertyGroup>
+			<_ZhHansTempDir>$(IntermediateOutputPath)docs-zh-Hans\</_ZhHansTempDir>
+			<_ZhHansXmlPath>$(_ZhHansTempDir)$(AssemblyName).xml</_ZhHansXmlPath>
+
+			<_ZhHantTempDir>$(IntermediateOutputPath)docs-zh-Hant\</_ZhHantTempDir>
+			<_ZhHantXmlPath>$(_ZhHantTempDir)$(AssemblyName).xml</_ZhHantXmlPath>
+		</PropertyGroup>
+
+		<!-- 确保临时文件夹存在 -->
+		<MakeDir Directories="$(_ZhHansTempDir);$(_ZhHantTempDir)" />
+
+		<!-- 1. 直接调用 Csc 编译器生成简体中文 XML（不产生多余 dll，只输出 xml） -->
+		<Csc Sources="@(Compile)" References="@(ReferencePath)" Analyzers="@(Analyzer)" AdditionalFiles="@(AdditionalFiles)" DefineConstants="$(DefineConstants);DOCS_ZH_HANS" DocumentationFile="$(_ZhHansXmlPath)" LangVersion="$(LangVersion)" Nullable="$(Nullable)" AllowUnsafeBlocks="$(AllowUnsafeBlocks)" TargetType="$(OutputType)" NoConfig="true" NoStandardLib="true" NoLogo="true" OutputAssembly="$(_ZhHansTempDir)$(AssemblyName).dll" />
+
+		<!-- 2. 直接调用 Csc 编译器生成繁体中文 XML -->
+		<Csc Sources="@(Compile)" References="@(ReferencePath)" Analyzers="@(Analyzer)" AdditionalFiles="@(AdditionalFiles)" DefineConstants="$(DefineConstants);DOCS_ZH_HANT" DocumentationFile="$(_ZhHantXmlPath)" LangVersion="$(LangVersion)" Nullable="$(Nullable)" AllowUnsafeBlocks="$(AllowUnsafeBlocks)" TargetType="$(OutputType)" NoConfig="true" NoStandardLib="true" NoLogo="true" OutputAssembly="$(_ZhHantTempDir)$(AssemblyName).dll" />
+
+		<!-- 3. 注入到 NuGet 包对应框架的本地化目录中 -->
+		<ItemGroup>
+			<TfmSpecificPackageFile Include="$(_ZhHansXmlPath)">
+				<PackagePath>lib\$(TargetFramework)\zh-Hans\$(AssemblyName).xml</PackagePath>
+			</TfmSpecificPackageFile>
+			<TfmSpecificPackageFile Include="$(_ZhHantXmlPath)">
+				<PackagePath>lib\$(TargetFramework)\zh-Hant\$(AssemblyName).xml</PackagePath>
+			</TfmSpecificPackageFile>
+		</ItemGroup>
+	</Target>
+
 
 </Project>

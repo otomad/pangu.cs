@@ -1,4 +1,4 @@
-/// <see href="https://github.com/Roger-WIN/pangu.cs/blob/main/src/main/EncodingManager.cs" />
+// <see href="https://github.com/Roger-WIN/pangu.cs/blob/main/src/main/EncodingManager.cs" />
 
 using System;
 using System.Collections.Generic;

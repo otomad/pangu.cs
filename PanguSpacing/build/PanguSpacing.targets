@@ -1,0 +1,25 @@
+<Project xmlns="http://microsoft.com">
+	<Target Name="_UseLocalizedXmlDocsForPanguSpacing" AfterTargets="ResolvePackageAssets;ResolveAssemblyReferences">
+		<PropertyGroup>
+			<_CurrentLang>$(PreferredUILang)</_CurrentLang>
+			<_CurrentLang Condition="'$(_CurrentLang)' == ''">$([System.Globalization.CultureInfo]::CurrentUICulture.Name)</_CurrentLang>
+
+			<_TargetDocCulture Condition="$(_CurrentLang.StartsWith('zh-Hans')) or '$(_CurrentLang)' == 'zh-CN' or '$(_CurrentLang)' == 'zh-SG'">zh-Hans</_TargetDocCulture>
+			<_TargetDocCulture Condition="$(_CurrentLang.StartsWith('zh-Hant')) or '$(_CurrentLang)' == 'zh-TW' or '$(_CurrentLang)' == 'zh-HK' or '$(_CurrentLang)' == 'zh-MO'">zh-Hant</_TargetDocCulture>
+		</PropertyGroup>
+
+		<ItemGroup Condition="'$(_TargetDocCulture)' != ''">
+			<_MyLibRef Include="@(ReferencePath)" Condition="'%(ReferencePath.Filename)' == 'PanguSpacing'" />
+		</ItemGroup>
+
+		<PropertyGroup Condition="'@(_MyLibRef)' != ''">
+			<_LocalizedXmlPath>%(_MyLibRef.RootDir)%(_MyLibRef.Directory)$(_TargetDocCulture)\%(_MyLibRef.Filename).xml</_LocalizedXmlPath>
+		</PropertyGroup>
+
+		<ItemGroup Condition="'$(_LocalizedXmlPath)' != '' and Exists('$(_LocalizedXmlPath)')">
+			<ReferencePath Condition="'%(ReferencePath.Filename)' == 'PanguSpacing'">
+				<DocumentationFile>$(_LocalizedXmlPath)</DocumentationFile>
+			</ReferencePath>
+		</ItemGroup>
+	</Target>
+</Project>

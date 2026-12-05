@@ -1,3 +1,5 @@
+// <see href="https://github.com/vinta/pangu.js/blob/master/src/shared/core.js">Convert from js to cs.</see>
+
 using System;
 using System.Diagnostics.CodeAnalysis;
 using System.Text;
@@ -5,6 +7,21 @@ using System.Text.RegularExpressions;
 
 namespace PanguSpacing;
 
+#if DOCS_ZH_HANS
+/// <summary>
+/// 自动在文字中的所有中日韩字符与半角字母、数字、符号之间插入空白，使文字看起来美观大方。
+/// </summary>
+/// <remarks>
+/// 汉学家称这个空白字符为“︁盘古之白”︁，因为它劈开了全角字和半角字之间的混沌。
+/// </remarks>
+#elif DOCS_ZH_HANT
+/// <summary>
+/// 自動在文字中的所有中日韓字元與半形字母、數字、符號之間插入空白，使文字看起來美觀大方。
+/// </summary>
+/// <remarks>
+/// 漢學家稱這個空白字元為「盤古之白」，因為它劈開了全形字和半形字之間的混沌。
+/// </remarks>
+#else
 /// <summary>
 /// Automatically insert white spaces between all CJK characters and halfwidth letters,
 /// numbers, and symbols in the text, making the text look beautiful and attractive.
@@ -13,16 +30,49 @@ namespace PanguSpacing;
 /// Sinologists refer to this space as the "Spacing of Pangu" because it splits the chaos
 /// between fullwidth and halfwidth characters.
 /// </remarks>
-/// <see href="https://github.com/vinta/pangu.js/blob/master/src/shared/core.js">Convert from js to cs.</see>
+#endif
 public static partial class Pangu {
+#if DOCS_ZH_HANS
+	/// <summary>
+	/// Unicode <b>标点空格</b>
+	/// </summary>
+	/// <remarks>
+	/// 与前置窄标点符号间距等宽的空格。
+	/// </remarks>
+#elif DOCS_ZH_HANT
+	/// <summary>
+	/// Unicode <b>標點空格</b>
+	/// </summary>
+	/// <remarks>
+	/// 與前置窄標點符號間距等寬的空格。
+	/// </remarks>
+#else
 	/// <summary>
 	/// Unicode <b>Punctuation Space</b>
 	/// </summary>
 	/// <remarks>
 	/// Space equal to narrow punctuation of a front.
 	/// </remarks>
+#endif
 	public const char PUNCSP = '\u2008';
 
+#if DOCS_ZH_HANS
+	/// <remarks>
+	/// <para>默认会使用“︁标点空格”︁（U+2008），其宽度比一般的空格（U+2008）更窄，以避免间距看起来过宽。</para>
+	/// <para>如果不喜欢，你可以手动将其还原为“︁空格”︁字符本身，就像这样：</para>
+	/// <code>
+	/// Pangu.puncsp = " ";
+	/// </code>
+	/// </remarks>
+#elif DOCS_ZH_HANT
+	/// <remarks>
+	/// <para>預設會使用「標點空格」（U+2008），其寬度比一般的空格（U+2008）更窄，以避免間距看起來過寬。</para>
+	/// <para>如果不喜歡，你可以手動將其還原為「空格」字元本身，就像這樣：</para>
+	/// <code>
+	/// Pangu.puncsp = " ";
+	/// </code>
+	/// </remarks>
+#else
 	/// <remarks>
 	/// <para>By default, a punctuation space character (U+2008) is used that is narrower than THE SPACE character (U+0020) itself,
 	/// to avoid making the space look too wide.</para>
@@ -31,6 +81,7 @@ public static partial class Pangu {
 	/// Pangu.puncsp = " ";
 	/// </code>
 	/// </remarks>
+#endif
 	[SuppressMessage("Style", "IDE1006")]
 	public static char puncsp { get; set; } = PUNCSP;
 
@@ -43,9 +94,25 @@ public static partial class Pangu {
 		.Replace('.', '。')
 		.Replace('?', '？');
 
+#if DOCS_ZH_HANS
 	/// <summary>
-	/// Spacing the text.
+	/// 为文本添加间距，并返回添加间距后的新文本。
 	/// </summary>
+	/// <param name="text">要添加间距的文本。</param>
+	/// <returns>添加间距后的新文本。</returns>
+#elif DOCS_ZH_HANT
+	/// <summary>
+	/// 為文字加入間距，並傳回加入間距後的新文字。
+	/// </summary>
+	/// <param name="text">要加入間距的文字。</param>
+	/// <returns>加入間距後的新文字。</returns>
+#else
+	/// <summary>
+	/// Spacing the text, and return the spaced new text.
+	/// </summary>
+	/// <param name="text">The text to be spaced.</param>
+	/// <returns>The spaced new text.</returns>
+#endif
 	public static string Spacing(string text) {
 		if (text.Length <= 1 || !ANY_CJK.IsMatch(text))
 			return text;
@@ -107,10 +174,28 @@ public static partial class Pangu {
 		return newText;
 	}
 
+#if DOCS_ZH_HANS
 	/// <summary>
-	/// Spacing the byte stream.
+	/// 在字节流中的文本添加间距，并返回包含添加间距后文本的新字节流。
 	/// </summary>
-	/// <exception cref="FormatException">Throws if the file is not a text file.</exception>
+	/// <param name="bytes">要为文本添加间距的字节流。</param>
+	/// <returns>包含添加间距后文本的新字节流。</returns>
+	/// <exception cref="FormatException">若指向文件的流并非文本文件，则会抛出异常。</exception>
+#elif DOCS_ZH_HANT
+	/// <summary>
+	/// 在位元組串流中的文字加入間距，並傳回包含加入間距後文字的新位元組串流。
+	/// </summary>
+	/// <param name="bytes">要為文字加入間距的位元組串流。</param>
+	/// <returns>包含加入間距後文字的新位元組串流。</returns>
+	/// <exception cref="FormatException">若指向檔案的串流並非文字檔，則會拋出例外。</exception>
+#else
+	/// <summary>
+	/// Spacing the byte stream of a text, and return a new byte stream of the spaced text.
+	/// </summary>
+	/// <param name="bytes">The byte stream of the text to be spaced.</param>
+	/// <returns>A new byte stream of the spaced text.</returns>
+	/// <exception cref="FormatException">Throws if the stream to the file is not a text file.</exception>
+#endif
 	public static byte[] Spacing(byte[] bytes) {
 		if (!EncodingManager.IsTextFile(bytes)) // The file that generated the byte stream is not a text file.
 			throw new FormatException("This file is not a text file and cannot be converted");
@@ -120,6 +205,22 @@ public static partial class Pangu {
 		return encoding.GetBytes(targetText); // Convert the converted string back into a byte stream.
 	}
 
+#if DOCS_ZH_HANS
+	/// <summary>
+	/// 为文本添加间距，并更改原始文本变量的引用。
+	/// </summary>
+	/// <param name="text">要添加间距的文本。</param>
+#elif DOCS_ZH_HANT
+	/// <summary>
+	/// 為文字加入間距，並更改原始文字變數的參照。
+	/// </summary>
+	/// <param name="text">要加入間距的文字。</param>
+#else
+	/// <summary>
+	/// Spacing the text, and also modify the reference of the original text variable.
+	/// </summary>
+	/// <param name="text">The text to be spaced.</param>
+#endif
 	public static void Spacing(ref string text) {
 		text = Spacing(text);
 	}

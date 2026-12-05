@@ -41,12 +41,12 @@ public class FallbackRegexGenerator : IIncrementalGenerator {
 			var code = $$"""
 				using System.Text.RegularExpressions;
 
-				namespace {ns}
+				namespace {{ns}}
 				{
 					partial class {{className}}
 					{
 						private static readonly Regex _cached_{{methodName}} = new Regex(@"{{escapedPattern}}", (RegexOptions){{options}} | RegexOptions.Compiled);
-						{accessibility} static partial Regex {{methodName}}() => _cached_{{methodName}};
+						{{accessibility}} static partial Regex {{methodName}}() => _cached_{{methodName}};
 					}
 				}
 				""";
