@@ -57,6 +57,9 @@ public static partial class Pangu {
 	public const char PUNCSP = '\u2008';
 
 #if DOCS_ZH_HANS
+	/// <summary>
+	/// 更改东亚字符与非东亚字符之间的空白字符。
+	/// </summary>
 	/// <remarks>
 	/// <para>默认会使用“︁标点空格”︁（U+2008），其宽度比一般的空格（U+2008）更窄，以避免间距看起来过宽。</para>
 	/// <para>如果不喜欢，你可以手动将其还原为“︁空格”︁字符本身，就像这样：</para>
@@ -65,6 +68,9 @@ public static partial class Pangu {
 	/// </code>
 	/// </remarks>
 #elif DOCS_ZH_HANT
+	/// <summary>
+	/// 更改東亞字元與非東亞字元之間的空白字元。
+	/// </summary>
 	/// <remarks>
 	/// <para>預設會使用「標點空格」（U+2008），其寬度比一般的空格（U+2008）更窄，以避免間距看起來過寬。</para>
 	/// <para>如果不喜歡，你可以手動將其還原為「空格」字元本身，就像這樣：</para>
@@ -73,6 +79,9 @@ public static partial class Pangu {
 	/// </code>
 	/// </remarks>
 #else
+	/// <summary>
+	/// Modify the whitespace character between East Asian and non-East Asian characters.
+	/// </summary>
 	/// <remarks>
 	/// <para>By default, a punctuation space character (U+2008) is used that is narrower than THE SPACE character (U+0020) itself,
 	/// to avoid making the space look too wide.</para>

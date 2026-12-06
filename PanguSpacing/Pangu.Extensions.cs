@@ -8,7 +8,7 @@ namespace PanguSpacing.Extensions;
 
 #if DOCS_ZH_HANS
 /// <summary>
-/// 一个将「盘古之白」间距排版方法添加到 <see cref="string" /> 的扩展类。
+/// 一个将“︁盘古之白”︁间距排版方法添加到 <see cref="string" /> 的扩展类。
 /// </summary>
 #elif DOCS_ZH_HANT
 /// <summary>

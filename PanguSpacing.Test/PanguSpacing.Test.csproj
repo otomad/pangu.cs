@@ -13,7 +13,7 @@
 	</ItemGroup>
 
 	<ItemGroup>
-	  <PackageReference Include="PanguSpacing" Version="1.1.7" />
+	  <PackageReference Include="PanguSpacing" Version="1.2.0" />
 	</ItemGroup>
 
 </Project>
