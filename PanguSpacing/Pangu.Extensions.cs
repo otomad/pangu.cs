@@ -20,10 +20,8 @@ namespace PanguSpacing.Extensions;
 /// </summary>
 #endif
 public static class PanguExtensions {
-	extension(string text) {
-		/// <inheritdoc cref="Pangu.Spacing(string)" />
-		public string SpacingText() {
-			return Pangu.Spacing(text);
-		}
+	/// <inheritdoc cref="Pangu.Spacing(string)" />
+	public static string SpacingText(this string text) {
+		return Pangu.Spacing(text);
 	}
 }

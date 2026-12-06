@@ -9,11 +9,7 @@
 	</PropertyGroup>
 
 	<ItemGroup>
-		<!--<ProjectReference Include="..\PanguSpacing\PanguSpacing.csproj" />-->
-	</ItemGroup>
-
-	<ItemGroup>
-	  <PackageReference Include="PanguSpacing" Version="1.2.0" />
+		<ProjectReference Include="..\PanguSpacing\PanguSpacing.csproj" />
 	</ItemGroup>
 
 </Project>

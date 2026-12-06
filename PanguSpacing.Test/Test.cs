@@ -1,4 +1,5 @@
 ﻿using PanguSpacing;
+using PanguSpacing.Extensions;
 
 string text = """
 	Sephiroth见到他这等神情，也是悚然一惊：“此人来历不小啊！不知我这太极拳是否对付得了？”
